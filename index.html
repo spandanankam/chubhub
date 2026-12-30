@@ -216,11 +216,11 @@ body.still:before,body.still:after{display:none}
 .ruler{touch-action:pan-y;cursor:default}
 .ph .blur{filter:none!important;opacity:.9}
 .morph,.morph.scrub{transform:none!important}
-@keyframes pageInR{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
-@keyframes pageInL{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
+@keyframes pageInR{from{opacity:0}to{opacity:1}}
+@keyframes pageInL{from{opacity:0}to{opacity:1}}
 .page.on.sl{animation:pageInR .42s cubic-bezier(.22,.8,.26,1) both!important}
 .page.on.sr{animation:pageInL .42s cubic-bezier(.22,.8,.26,1) both!important}
-</style></head><body>
+body.native-hdr .hdr{display:none!important}body.native-hdr #scroller{top:0!important}body.native-hdr:before{display:none!important}</style></head><body>
 <header class="hdr">
  <div class="hleft">
   <button class="profile" id="profileBtn" aria-label="Profile"></button>
@@ -656,7 +656,7 @@ var notifs=[['Breakfast','Oats + whey · 42 g protein · auto-logged'],['Lunch',
 ['Gym — Legs','5:00 pm · squat day, champ'],['Dinner','8:30 pm · 48 g protein'],['Weigh-in','Every 4 days · next one coming up']];
 $('notiflist').innerHTML=notifs.map(function(n){return '<div class="hist"><span><b>'+n[0]+'</b><br><span class="sub">'+n[1]+'</span></span></div>'}).join('');
 var notifOpen=false,suppressPop=false;
-function openNotif(){if(notifOpen)return;notifOpen=true;$('notif').classList.add('on');$('badge').classList.add('gone');
+function openNotif(){if(notifOpen)return;notifOpen=true;$('notif').classList.add('on');$('badge').classList.add('gone');try{if(window.ChubNative&&ChubNative.setBadge)ChubNative.setBadge(0)}catch(e){}
  try{history.pushState({chub:'notif'},'')}catch(e){}
  $('scroller').scrollTo({top:0,behavior:'auto'})}
 function closeNotif(fromBack){if(!notifOpen)return;notifOpen=false;$('notif').classList.remove('on');
@@ -767,4 +767,4 @@ requestAnimationFrame(function(){cur=startPage;
  document.querySelectorAll('.page').forEach(function(p,j){p.classList.toggle('on',j===startPage)});
  dockin.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('on',j===startPage)});
  moveDrop(startPage,false);animateIn(document.querySelectorAll('.page')[startPage]);observeRv()});
-</script></body></html>
+try{if(window.ChubNative&&ChubNative.hasNativeHeader&&ChubNative.hasNativeHeader())document.body.classList.add('native-hdr')}catch(e){}</script></body></html>
