@@ -220,7 +220,24 @@ body.still:before,body.still:after{display:none}
 @keyframes pageInL{from{opacity:0}to{opacity:1}}
 .page.on.sl{animation:pageInR .42s cubic-bezier(.22,.8,.26,1) both!important}
 .page.on.sr{animation:pageInL .42s cubic-bezier(.22,.8,.26,1) both!important}
-body.native-hdr .hdr{display:none!important}body.native-hdr #scroller{top:0!important}body.native-hdr:before{display:none!important}</style></head><body>
+body.native-hdr .hdr{display:none!important}body.native-hdr #scroller{top:0!important}body.native-hdr:before{display:none!important}/* ui30 Space exact: dark tokens, centred page hero, header geometry */
+body.dark{--card:#1b1e24;--dim:#9aa7ba;--mist:#262b34;--line:#2e343f}
+.hdr{height:64px;padding:10px;left:16px;right:16px;gap:12px}
+.hleft{gap:6px}.profile,.bell{width:44px;height:44px}
+.logo .name{font-size:20px}.logo .date{font-size:12px;margin-top:4px}
+.toggle{width:78px;height:42px;padding:4px;gap:2px}
+.toggle .knob{top:4px;left:4px;width:34px;height:34px;background:#fff}
+body.dark .toggle .knob{transform:translateX(36px);background:#f4f6f9}
+.toggle button{width:34px;height:34px}.toggle svg{width:17px;height:17px}
+.toggle button.on{color:#111318}
+.badge{top:-2px;right:-2px;min-width:19px;height:19px;font-size:11px}
+.pagehero{flex-direction:column;align-items:center;text-align:center;gap:0;margin:10px 2px 16px}
+.pagehero svg.mini{height:104px;width:88px}
+.pagehero h2{font-size:21px;font-weight:800;letter-spacing:-.02em;margin:4px 0 0}
+.pagehero .sub{font-size:13px;margin-top:6px;max-width:448px}
+.hero svg.av{height:224px}
+.weight{font-size:27px}
+</style></head><body>
 <header class="hdr">
  <div class="hleft">
   <button class="profile" id="profileBtn" aria-label="Profile"></button>
