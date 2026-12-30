@@ -198,120 +198,28 @@ body.dark .dock button.on{color:#111318}
 .backedge{position:fixed;top:50%;left:6px;width:38px;height:38px;margin-top:-19px;border-radius:50%;background:var(--char);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:800;z-index:55;opacity:0;pointer-events:none;transform:translateX(-14px) scale(.8);box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:96px;background:#111318;color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:90%;text-align:center;opacity:0;transition:opacity .35s,transform .35s cubic-bezier(.34,1.4,.4,1)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-body.still *{animation:none!important;transition:none!important}::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}::view-transition-old(root){z-index:1}::view-transition-new(root){z-index:2;animation:themeReveal .65s cubic-bezier(.22,.8,.26,1) both}body.theme-fade .card,body.theme-fade .hdr,body.theme-fade .dock,body.theme-fade .sync,body.theme-fade .chip,body.theme-fade .tile,body.theme-fade .field input,body.theme-fade .toggle,body.theme-fade .bell,body.theme-fade .profile,body.theme-fade .motif{transition:background-color .5s ease,color .5s ease,border-color .5s ease,box-shadow .5s ease}
+body.still *{animation:none!important;transition:none!important}::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}::view-transition-old(root){z-index:1}::view-transition-new(root){z-index:2;animation:none}body.theme-fade .card,body.theme-fade .hdr,body.theme-fade .dock,body.theme-fade .sync,body.theme-fade .chip,body.theme-fade .tile,body.theme-fade .field input,body.theme-fade .toggle,body.theme-fade .bell,body.theme-fade .profile,body.theme-fade .motif{transition:background-color .5s ease,color .5s ease,border-color .5s ease,box-shadow .5s ease}
 body.still .rv{opacity:1;transform:none;filter:none}
 body.still:before,body.still:after{display:none}
 
-/* ui27 GPU-safe animations: transform/opacity only, no blur, no layout
-   transitions, infinite anims pause while scrolling (ghost prevention). */
-*,*:before,*:after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-body{transition:background-color .45s ease,color .45s ease}
-.card,.sync,.edit{box-shadow:0 2px 10px rgba(17,19,24,.04)}
-.card{border:1px solid var(--line);contain:layout paint}
-.hdr{border:1px solid var(--line);box-shadow:0 4px 16px rgba(17,19,24,.10)}
-.dock{box-shadow:0 6px 20px rgba(17,19,24,.12)}
-body.dark .dock{box-shadow:0 8px 24px rgba(0,0,0,.5)}
-/* pause every infinite/looping animation while the finger is scrolling */
-body.scrolling .anim,body.scrolling .flame,body.scrolling .beat,
-body.scrolling .steam,body.scrolling .mini,body.scrolling .lockic svg,
-body.scrolling .sync .ok svg{animation-play-state:paused!important}
-/* avatar: curl + bob + breathe + blink + sparkle (small SVG groups) */
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.016)}}
-@keyframes headTilt{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
-@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
-@keyframes haloSpin{to{transform:rotate(360deg)}}
-@keyframes sparkPulse{0%,100%{transform:scale(.75);opacity:.55}50%{transform:scale(1.12);opacity:1}}
-@keyframes curlL{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-13deg)}}
-@keyframes curlR{0%,100%{transform:rotate(0deg)}50%{transform:rotate(13deg)}}
-@keyframes foreL{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-16deg)}}
-@keyframes foreR{0%,100%{transform:rotate(0deg)}50%{transform:rotate(16deg)}}
-.bob{animation:bob 2.8s ease-in-out infinite}
-.breathe{animation:breathe 2.8s ease-in-out infinite}
-.head{animation:headTilt 4.6s ease-in-out infinite}
-.eyes{animation:blink 4.2s ease-in-out infinite}
-.halo{animation:haloSpin 46s linear infinite}
-.spark{animation:sparkPulse 2.6s ease-in-out infinite}
-.armL{animation:curlL 1.9s ease-in-out infinite}
-.armR{animation:curlR 1.9s ease-in-out infinite}
-.foreL{animation:foreL 1.9s ease-in-out infinite}
-.foreR{animation:foreR 1.9s ease-in-out infinite}
-.paused .anim{animation-play-state:paused!important}
-.playpause{display:grid}
-.mini{animation:bob 3.4s ease-in-out infinite}
-@keyframes flameFlicker{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.14) rotate(2.5deg)}}
-.flame{animation:flameFlicker 1.15s ease-in-out infinite}
-@keyframes heartbeat{0%,100%{transform:scale(1)}18%{transform:scale(1.18)}36%{transform:scale(1)}52%{transform:scale(1.12)}}
-.beat{animation:heartbeat 1.5s ease-in-out infinite}
-@keyframes steamRise{0%{transform:translateY(2px);opacity:.25}50%{opacity:.8}100%{transform:translateY(-3px);opacity:.25}}
-.steam{animation:steamRise 2.2s ease-in-out infinite}
-@keyframes lockPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-.lockic svg{animation:lockPulse 2.4s ease-in-out infinite}
-/* bars: scaleX/scaleY only, never width/height */
-.bar i,.seg i{transform-origin:left center}
-.bar i.grow,.seg i.grow{animation:barGrow .95s cubic-bezier(.2,.8,.2,1) both}
-@keyframes barGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.bars i{transform-origin:bottom center}
-.bars i.grow{animation:stepGrow .9s cubic-bezier(.2,.8,.2,1) both}
-@keyframes stepGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-.rangebar i{transition:none}
-.linechart path.draw{stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.3s ease .1s}
-.linechart.in path.draw{stroke-dashoffset:0}
-.rmark{transition:left .7s cubic-bezier(.34,1.4,.4,1)}
-/* scroll reveal: opacity only, no blur, no transform on cards */
-.rv{opacity:0;transition:opacity .5s ease}
-.rv.in{opacity:1}
-body.still .rv{opacity:1;transition:none}
-/* page entry: opacity + tiny slide on the page, stagger fade on children */
+/* ui28: ONLY swipe/page-transition animation. Everything else static. */
+*,*:before,*:after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation:none!important;transition:none!important}
+.card{border:1px solid var(--line);contain:layout paint;box-shadow:none}
+.hdr{border:1px solid var(--line)}
+.rv{opacity:1!important;transform:none!important;filter:none!important}
+.bar i,.seg i,.bars i{transform:none!important}
+.linechart path.draw{stroke-dashoffset:0!important}
+.dock.hide{transform:translateX(-50%)!important;opacity:1!important}
+.dock .drop{transition:transform .55s cubic-bezier(.3,.9,.3,1)!important;will-change:auto}
+.playpause{display:none!important}
+.toast{transform:translate(-50%,0)}
+.ruler{touch-action:pan-y;cursor:default}
+.ph .blur{filter:none!important;opacity:.9}
+.morph,.morph.scrub{transform:none!important}
 @keyframes pageInR{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
 @keyframes pageInL{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
-.page.on.sl{animation:pageInR .42s cubic-bezier(.22,.8,.26,1) both}
-.page.on.sr{animation:pageInL .42s cubic-bezier(.22,.8,.26,1) both}
-@keyframes stagIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
-.page.on .stag{animation:stagIn .5s cubic-bezier(.22,.8,.26,1) both}
-.notif.on{animation:stagIn .38s cubic-bezier(.22,.8,.26,1) both}
-.calpop .day{animation:stagIn .4s ease both}
-/* dock droplet: liquid via WAAPI in JS; icon bounce on landing */
-.drop{will-change:transform}
-.dock{transition:none}
-.dock.hide{transform:translateX(-50%)!important;opacity:1!important}
-.dock button{transition:color .3s ease}
-@keyframes dockBounce{0%{transform:translateY(0)}45%{transform:translateY(-4px) scale(1.12)}100%{transform:translateY(0)}}
-.dock button.on svg{animation:dockBounce .5s cubic-bezier(.34,1.5,.4,1)}
-/* header / controls micro-interactions */
-.toggle .knob{transition:transform .45s cubic-bezier(.34,1.4,.4,1)}
-.toggle button{transition:color .3s ease}
-.logo,.motif,.sync button,.pillbtn,.chip,.edit{transition:transform .18s ease,background-color .3s ease,color .3s ease}
-.logo:active,.motif:active,.sync button:active,.pillbtn:active,.chip:active,.edit:active{transform:scale(.95)}
-@keyframes bellSwing{0%,100%{transform:rotate(0)}25%{transform:rotate(14deg)}55%{transform:rotate(-10deg)}80%{transform:rotate(5deg)}}
-.bell.swing svg{animation:bellSwing .65s ease-in-out;transform-origin:50% 12%}
-.badge{transition:transform .3s cubic-bezier(.34,1.6,.4,1),opacity .25s}
-.badge.gone{transform:scale(0);opacity:0}
-@keyframes motifPop{0%{transform:scale(.94)}55%{transform:scale(1.045)}100%{transform:scale(1)}}
-.motif.pop{animation:motifPop .38s cubic-bezier(.34,1.5,.4,1)}
-.check{transition:background-color .3s,border-color .3s,transform .3s cubic-bezier(.34,1.8,.4,1)}
-.check.done{transform:scale(1.1)}
-@keyframes spinOnce{to{transform:rotate(360deg)}}
-.sync button.spinning{animation:spinOnce .7s ease}
-.toast{transform:translate(-50%,14px);opacity:0;transition:opacity .32s ease,transform .38s cubic-bezier(.34,1.4,.4,1)}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.backedge{transition:opacity .18s ease}
-.ruler{touch-action:pan-y;cursor:default}
-.ph .blur{filter:none!important;opacity:.9;transition:opacity .5s ease}
-.morph,.morph.scrub{transform:none!important}
-/* theme reveal: circular clip from tap point (View Transitions) */
-::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-::view-transition-old(root){z-index:1}
-::view-transition-new(root){z-index:2;animation:themeReveal .62s cubic-bezier(.22,.8,.26,1) both}
-@keyframes themeReveal{from{clip-path:circle(0 at var(--tx,88%) var(--ty,6%))}to{clip-path:circle(145% at var(--tx,88%) var(--ty,6%))}}
-body.theme-fade .card,body.theme-fade .hdr,body.theme-fade .dock,body.theme-fade .sync,
-body.theme-fade .chip,body.theme-fade .tile,body.theme-fade .field input,
-body.theme-fade .toggle,body.theme-fade .bell,body.theme-fade .profile,body.theme-fade .motif{
- transition:background-color .5s ease,color .5s ease,border-color .5s ease}
-@media (prefers-reduced-motion:reduce){
- *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
- .rv{opacity:1}
-}
+.page.on.sl{animation:pageInR .42s cubic-bezier(.22,.8,.26,1) both!important}
+.page.on.sr{animation:pageInL .42s cubic-bezier(.22,.8,.26,1) both!important}
 </style></head><body>
 <header class="hdr">
  <div class="hleft">
@@ -670,45 +578,21 @@ var dockNames=['Today','Body','Fitbit','Photos','Meals','Coach'];
 var dockin=$('dockin'),cur=0;
 dockIcons.forEach(function(s,i){var b=document.createElement('button');b.innerHTML=s;b.setAttribute('aria-label',dockNames[i]);
  b.onclick=function(){go(i)};dockin.appendChild(b)});
-var dropX=null,dropAnim=null;
+var dropX=null;
 function moveDrop(i,animate){
  var b=dockin.querySelectorAll('button')[i],drop=$('drop');
- var x=b.offsetLeft+(b.offsetWidth-48)/2;
- if(dropAnim){try{dropAnim.cancel()}catch(e){}dropAnim=null}
- if(!animate||dropX===null||!drop.animate){dropX=x;drop.style.transform='translateX('+x+'px)';return}
- var from=dropX;dropX=x;
- var dist=Math.abs(x-from),dir=x>from?1:-1;
- var dur=Math.min(880,Math.max(520,430+dist*1.15));
- var stretch=Math.min(1.55,1+dist/260);
+ var x=b.offsetLeft+(b.offsetWidth-48)/2;dropX=x;
+ if(!animate)drop.style.transition='none';
  drop.style.transform='translateX('+x+'px)';
- try{dropAnim=drop.animate([
-  {transform:'translateX('+from+'px) scale(1,1)'},
-  {transform:'translateX('+(from+(x-from)*.42)+'px) scale('+stretch+',.82)',offset:.42},
-  {transform:'translateX('+(x+dir*3)+'px) scale(.9,1.1)',offset:.78},
-  {transform:'translateX('+x+'px) scale(1,1)'}],
-  {duration:dur,easing:'cubic-bezier(.25,.85,.22,1)'});
-  dropAnim.onfinish=function(){dropAnim=null};
- }catch(e){}
-}
+ if(!animate)requestAnimationFrame(function(){drop.style.transition=''})}
 function restartAnim(el,cls,delay){el.classList.remove(cls);void el.offsetWidth;
  el.style.animationDelay=(delay||0)+'ms';el.classList.add(cls)}
-function countUp(el){
- var to=parseFloat(el.dataset.to),dec=parseInt(el.dataset.dec||'0'),t0=null;
- if(el._raf)cancelAnimationFrame(el._raf);
- function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/780);p=1-Math.pow(1-p,3);
-  el.textContent=(to*p).toFixed(dec);
-  if(p<1)el._raf=requestAnimationFrame(step);else el.textContent=to.toFixed(dec)}
- el._raf=requestAnimationFrame(step)}
+function countUp(el){el.textContent=parseFloat(el.dataset.to).toFixed(parseInt(el.dataset.dec||'0'))}
 function animateIn(page){
- page.querySelectorAll('.bar i[data-w],.seg i[data-w]').forEach(function(el,i){
-  el.style.width=el.dataset.w+'%';restartAnim(el,'grow',i*55)});
+ page.querySelectorAll('.bar i[data-w],.seg i[data-w]').forEach(function(el){el.style.width=el.dataset.w+'%'});
  page.querySelectorAll('.count').forEach(countUp);
- page.querySelectorAll('.linechart').forEach(function(c){c.classList.remove('in');
-  requestAnimationFrame(function(){requestAnimationFrame(function(){c.classList.add('in')})})});
- if(page.id==='p2'){document.querySelectorAll('#stepbars i').forEach(function(b,i){
-   b.style.height=b.dataset.h+'%';restartAnim(b,'grow',i*38)});
-  var cal=$('cal');cal.classList.remove('calpop');void cal.offsetWidth;cal.classList.add('calpop');
-  cal.querySelectorAll('.day').forEach(function(d,i){d.style.animationDelay=(i*14)+'ms'})}
+ page.querySelectorAll('.linechart').forEach(function(c){c.classList.add('in')});
+ if(page.id==='p2')document.querySelectorAll('#stepbars i').forEach(function(b){b.style.height=b.dataset.h+'%'});
 }
 function go(i){
  if(i===cur){$('scroller').scrollTop=0;return}
@@ -749,42 +633,14 @@ document.addEventListener('touchend',function(e){
 var lastY=0;
 /* scroll reveal: opacity only via IntersectionObserver on the scroller */
 var rvIO=null;
-function observeRv(){
- var els=document.querySelectorAll('.page.on .rv:not(.in)');
- if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
- if(!rvIO){rvIO=new IntersectionObserver(function(entries){
-   entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');
-     rvIO.unobserve(en.target)}})},
-   {root:$('scroller'),rootMargin:'0px 0px -6% 0px',threshold:.04})}
- els.forEach(function(e){rvIO.observe(e)});
- /* safety: never leave a card invisible */
- setTimeout(function(){document.querySelectorAll('.page.on .rv').forEach(function(e){
-   var r=e.getBoundingClientRect(),s=$('scroller').getBoundingClientRect();
-   if(r.top<s.bottom&&r.bottom>s.top)e.classList.add('in')})},900);
-}
-/* pause looping animations while scrolling -> no WebView repaint ghosts */
-(function(){var t=null,sc=$('scroller');
- sc.addEventListener('scroll',function(){
-  if(!document.body.classList.contains('scrolling'))document.body.classList.add('scrolling');
-  clearTimeout(t);t=setTimeout(function(){document.body.classList.remove('scrolling')},160);
- },{passive:true})})();
+function observeRv(){document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')})}
 /* ---------- header ---------- */
 function applyTheme(dark){document.body.classList.toggle('dark',dark);
  try{if(window.ChubNative&&ChubNative.setTheme)ChubNative.setTheme(!!dark)}catch(e){}
  try{var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute('content',dark?'#111318':'#f4f6f9')}catch(e){}
  $('sun').classList.toggle('on',!dark);$('moon').classList.toggle('on',dark);
  try{localStorage.theme=dark?'dark':'light'}catch(e){}}
-function theme(dark,ev){
- if(document.body.classList.contains('dark')===dark)return;
- var x=ev&&ev.clientX?ev.clientX:innerWidth*.88,y=ev&&ev.clientY?ev.clientY:44;
- document.documentElement.style.setProperty('--tx',x+'px');
- document.documentElement.style.setProperty('--ty',y+'px');
- if(document.startViewTransition&&!/still/.test(location.hash)){
-  try{document.startViewTransition(function(){applyTheme(dark)});return}catch(e){}
- }
- document.body.classList.add('theme-fade');applyTheme(dark);
- setTimeout(function(){document.body.classList.remove('theme-fade')},560);
-}
+function theme(dark,ev){applyTheme(dark)}
 $('sun').onclick=function(e){theme(false,e)};$('moon').onclick=function(e){theme(true,e)};
 try{if(localStorage.theme==='dark')applyTheme(true)}catch(e){}
 $('date').textContent=new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
@@ -805,8 +661,7 @@ function openNotif(){if(notifOpen)return;notifOpen=true;$('notif').classList.add
  $('scroller').scrollTo({top:0,behavior:'auto'})}
 function closeNotif(fromBack){if(!notifOpen)return;notifOpen=false;$('notif').classList.remove('on');
  if(!fromBack){try{if(history.state&&history.state.chub==='notif'){suppressPop=true;history.back()}}catch(e){}}}
-$('bell').onclick=function(){var b=this;b.classList.remove('swing');void b.offsetWidth;
- b.classList.add('swing');notifOpen?closeNotif(false):openNotif()};
+$('bell').onclick=function(){notifOpen?closeNotif(false):openNotif()};
 $('notifClose').onclick=function(){closeNotif(false)};
 window.addEventListener('popstate',function(){if(suppressPop){suppressPop=false;return}if(notifOpen){closeNotif(true);return}
  if(cur!==0)goHome()});
@@ -814,7 +669,7 @@ window.addEventListener('popstate',function(){if(suppressPop){suppressPop=false;
 var _go=go;go=function(i){var was=cur;_go(i);
  if(i!==was&&i!==0){try{history.pushState({chub:'page',p:i},'')}catch(e){}}};
 document.querySelectorAll('#dockin button').forEach(function(b,i){b.onclick=function(){go(i)}});
-$('refreshBtn').onclick=function(){var b=this;b.classList.remove('spinning');void b.offsetWidth;b.classList.add('spinning');b.textContent='Syncing…';
+$('refreshBtn').onclick=function(){var b=this;b.textContent='Syncing…';
  setTimeout(function(){b.textContent='Refresh';$('syncline').textContent='Last sync just now · Health Connect syncs in chunks';
  toast('Synced. Latest Fitbit data loaded.')},800)};
 function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);
@@ -832,18 +687,12 @@ function pct(w){return (W_MAX-w)/(W_MAX-W_MIN)*100}
  $('rlabels').innerHTML='<span style="left:0;transform:none">109</span><span style="left:'+pct(W_CUR)+'%"><b>100.8</b></span>'
   +'<span style="left:'+pct(95)+'%">95</span><span style="left:'+pct(90)+'%">90</span><span style="right:0;left:auto;transform:none">84 kg</span>';
 })();
-/* avatar tap: pause / resume curling */
-(function(){var aw=$('avwrap');if(!aw)return;var paused=false;
- aw.onclick=function(){paused=!paused;document.body.classList.toggle('paused',paused);
-  var pp=$('playpause');$('ppIcon').innerHTML=paused?'<path d="M8 5v14l11-7z"/>':'<rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/>';
-  pp.classList.add('show');clearTimeout(pp._t);
-  pp._t=setTimeout(function(){pp.classList.remove('show')},750)}})();
 /* motivation pill */
 var motifs=['Next stop 95 kg — just 5.8 kg to go!','8.2 kg down. The shrink is real!',
  '33% of the way there. 16.8 kg to 84 kg.','150 g protein. No negotiation, champ.',
  'V-taper 1.17 and building. Shoulders up, waist down.'],mi=0;
 $('motif').onclick=function(){mi=(mi+1)%motifs.length;this.textContent=motifs[mi];
- this.classList.remove('pop');void this.offsetWidth;this.classList.add('pop')};
+};
 /* ---------- water ---------- */
 var water=2.4;
 function addWater(){water=Math.min(3.3,Math.round((water+0.25)*100)/100);
