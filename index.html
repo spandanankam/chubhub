@@ -8,18 +8,18 @@
 :root{--bg:#f4f6f9;--card:#fff;--ink:#111318;--dim:#64748b;--mist:#edf1f7;--line:#e6ebf2;--char:#1d2129;--green:#16a34a}
 body.dark{--bg:#111318;--card:#1c1f26;--ink:#f4f6f9;--dim:#94a3b8;--mist:#262b35;--line:#2c323e}
 html{scroll-behavior:auto}
-body{margin:0;background:var(--bg);color:var(--ink);padding:calc(12px + env(safe-area-inset-top,0px)) 16px calc(118px + env(safe-area-inset-bottom,0px));font-variant-numeric:tabular-nums;overflow-x:hidden;transition:background .4s,color .4s}
+html,body{overflow-x:clip}body{margin:0;background:var(--bg);color:var(--ink);padding:calc(84px + env(safe-area-inset-top,0px)) 16px calc(118px + env(safe-area-inset-bottom,0px));font-variant-numeric:tabular-nums;transition:background .4s,color .4s}
 body:before,body:after{content:"";position:fixed;left:0;right:0;pointer-events:none;z-index:25}
-body:before{top:0;height:76px;background:linear-gradient(to bottom,var(--bg) 18%,transparent)}
+body:before{top:0;height:calc(84px + env(safe-area-inset-top,0px));background:linear-gradient(to bottom,var(--bg) 18%,transparent)}
 body:after{bottom:0;height:118px;background:linear-gradient(to top,var(--bg) 22%,transparent)}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 h2{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:26px 2px 12px}
 h3{font-size:17px;font-weight:800;letter-spacing:-.01em;margin:0 0 12px}
 .sub{color:var(--dim);font-size:13px;line-height:1.45}
-.card{background:var(--card);border-radius:24px;padding:18px;box-shadow:0 4px 20px rgba(17,19,24,.05);margin-bottom:12px}
+.card{background:var(--card);border-radius:24px;padding:18px;overflow:hidden;box-shadow:0 4px 20px rgba(17,19,24,.05);margin-bottom:12px}
 .rv{opacity:0;transform:translateY(20px);filter:blur(10px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1),filter .8s ease}
 .rv.in{opacity:1;transform:none;filter:blur(0)}
-.hdr{background:var(--card);border-radius:999px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 20px rgba(17,19,24,.06);position:sticky;top:calc(10px + env(safe-area-inset-top,0px));z-index:30}
+.hdr{background:var(--card);border-radius:999px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:4px;box-shadow:0 4px 20px rgba(17,19,24,.08);position:fixed;left:12px;right:12px;top:calc(8px + env(safe-area-inset-top,0px));z-index:50;max-width:560px;margin:0 auto}
 .hleft{display:flex;gap:8px;align-items:center;flex:none}
 .profile{width:46px;height:46px;border-radius:50%;overflow:hidden;background:var(--mist);flex:none;box-shadow:inset 0 0 0 1px var(--line)}
 .profile svg{width:100%;height:100%;display:block}
@@ -29,7 +29,7 @@ h3{font-size:17px;font-weight:800;letter-spacing:-.01em;margin:0 0 12px}
 @keyframes ring{0%,100%{transform:rotate(0)}25%{transform:rotate(14deg)}60%{transform:rotate(-10deg)}}
 .badge{position:absolute;top:1px;right:1px;background:#dc2626;color:#fff;font-size:10px;font-weight:800;min-width:17px;height:17px;border-radius:99px;display:grid;place-items:center;padding:0 4px;transition:transform .3s,opacity .3s}
 .badge.gone{transform:scale(0);opacity:0}
-.logo{text-align:center;line-height:1.05;flex:1;min-width:0}
+.logo{text-align:center;line-height:1.05;flex:1;min-width:0;min-height:52px;padding:4px 2px;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.logo:active{transform:scale(.97)}
 .logo .name{font-weight:800;font-size:21px;letter-spacing:-.02em}
 .logo .name span{color:#94a3b8}
 .logo .date{font-size:11.5px;color:var(--dim);margin-top:2px;font-weight:500}
@@ -39,7 +39,7 @@ body.dark .toggle .knob{transform:translateX(40px)}
 .toggle button{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;color:var(--dim);position:relative;z-index:1;transition:color .3s}
 .toggle button.on{color:var(--ink)}
 .toggle svg{width:19px;height:19px}
-.sync{margin:14px auto 0;width:fit-content;max-width:100%;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 16px;display:flex;gap:12px;align-items:center;font-size:13.5px;font-weight:600;box-shadow:0 4px 20px rgba(17,19,24,.05)}
+.sync{margin:2px auto 0;width:fit-content;max-width:100%;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 16px;display:flex;gap:12px;align-items:center;font-size:13.5px;font-weight:600;box-shadow:0 4px 20px rgba(17,19,24,.05)}
 .sync .ok{color:var(--green);display:inline-flex;align-items:center;gap:6px}
 .sync .ok svg{width:15px;height:15px}
 .sync button{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:13px;background:var(--card)}
@@ -172,15 +172,15 @@ body.dark .day.gym{background:#173a28;color:#bbf7d0}
 .day.today{box-shadow:inset 0 0 0 2px var(--ink)}
 .calpop .day{animation:calpop .45s cubic-bezier(.34,1.6,.4,1) both}
 @keyframes calpop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
-.meal{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
+.meal{display:flex;gap:11px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line);min-width:0}.meal>div{flex:1 1 auto;min-width:0}
 .meal:last-child{border-bottom:0}
 .check{width:26px;height:26px;border-radius:50%;border:2px solid #cbd5e1;flex:none;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:800;margin-top:1px;transition:background .3s,border-color .3s,transform .3s cubic-bezier(.34,1.8,.4,1)}
 .check.done{background:var(--green);border-color:var(--green);transform:scale(1.08)}
-.meal h4{margin:0 0 3px;font-size:15px}
+.meal h4{margin:0 0 3px;font-size:15px;line-height:1.3;overflow-wrap:break-word}
 .meal p{margin:0;color:var(--dim);font-size:13px;line-height:1.45}
-.meal .kcal{margin-left:auto;text-align:right;font-weight:800;font-size:13.5px;white-space:nowrap}
+.meal .kcal{margin-left:auto;text-align:right;font-weight:800;font-size:13.5px;white-space:nowrap;flex:0 0 auto;padding-right:1px}
 .meal .kcal span{display:block;color:var(--dim);font-weight:600;font-size:12px;margin-top:2px}
-.auto{white-space:nowrap;font-size:10.5px;font-weight:800;letter-spacing:.05em;color:#166534;background:#d9f2e4;border-radius:99px;padding:2px 8px;vertical-align:2px;margin-left:6px}
+.auto{display:inline-block;white-space:nowrap;font-size:10px;font-weight:800;letter-spacing:.05em;color:#166534;background:#d9f2e4;border-radius:99px;padding:2px 8px;vertical-align:2px;margin-left:6px}
 body.dark .auto{background:#173a28;color:#86efac}
 .inrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .field label{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--dim);display:block;margin-bottom:6px}
@@ -206,13 +206,13 @@ body.dark .auto{background:#173a28;color:#86efac}
 .dock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(348px,calc(100vw - 28px));background:var(--card);border-radius:999px;box-shadow:0 10px 34px rgba(17,19,24,.14);padding:7px;z-index:40;transition:transform .5s cubic-bezier(.3,.9,.3,1),opacity .4s}
 .dock.hide{transform:translate(-50%,96px);opacity:0}
 .dockin{position:relative;display:grid;grid-template-columns:repeat(6,1fr)}
-.drop{position:absolute;top:0;left:0;width:52px;height:52px;border-radius:50%;background:var(--char);will-change:transform;transform-origin:center}
+.drop{position:absolute;top:2px;left:0;width:48px;height:48px;border-radius:50%;background:var(--char);will-change:transform;transform-origin:center}
 body.dark .drop{background:#f4f6f9}
-.dock button{height:52px;display:grid;place-items:center;color:#7c8aa0;position:relative;z-index:1;transition:color .5s ease .45s}
+.dock button{height:52px;display:grid;place-items:center;color:#7c8aa0;position:relative;z-index:1;transition:color .35s ease}
 .dock button svg{width:24px;height:24px}
 .dock button.on{color:#fff}
 body.dark .dock button.on{color:#111318}
-.dock button.on svg{animation:bounce .7s cubic-bezier(.34,1.8,.4,1) .62s both}
+.dock button.on svg{animation:bounce .7s cubic-bezier(.34,1.8,.4,1) .3s both}
 @keyframes bounce{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-5px) scale(1.12)}65%{transform:translateY(1px) scale(.96)}100%{transform:none}}
 .toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:96px;background:#111318;color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:90%;text-align:center;opacity:0;transition:opacity .35s,transform .35s cubic-bezier(.34,1.4,.4,1)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -240,7 +240,7 @@ body.still:before,body.still:after{display:none}
 </header>
 <div class="sync"><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>On track today · Synced</span><button id="refreshBtn">Refresh</button></div>
 <p class="syncline" id="syncline">Last sync 30 Dec, 3:39 am IST · Health Connect syncs in chunks</p>
-<section class="card notif" id="notif" style="margin-top:12px"><h3>Notifications</h3><div id="notiflist"></div>
+<section class="card notif" id="notif" style="margin-top:12px"><div class="row"><h3 style="margin:0">Notifications</h3><button class="pillbtn" id="notifClose" aria-label="Close notifications">Close ✕</button></div><div id="notiflist"></div>
 <div class="row" style="margin-top:14px"><button class="pillbtn" onclick="testNotif()">Test notification</button><button class="pillbtn" onclick="capsule()">Live capsule</button></div></section>
 <main id="pages">
 <!-- ============ TODAY ============ -->
@@ -579,19 +579,20 @@ dockIcons.forEach(function(s,i){var b=document.createElement('button');b.innerHT
 var dropX=null,dropAnim=null;
 function moveDrop(i,animate){
  var b=dockin.querySelectorAll('button')[i],drop=$('drop');
- var x=b.offsetLeft+(b.offsetWidth-52)/2;
+ var x=b.offsetLeft+(b.offsetWidth-48)/2;
  if(!animate||dropX===null||document.body.classList.contains('still')){
-  if(dropAnim)dropAnim.cancel();dropX=x;drop.style.transform='translateX('+x+'px)';return}
- var from=dropX,dist=Math.abs(x-from);dropX=x;
- if(dropAnim)dropAnim.cancel();
+  if(dropAnim){dropAnim.cancel();dropAnim=null}dropX=x;drop.style.transform='translateX('+x+'px)';return}
+ var from=dropX;
+ if(dropAnim){try{var m=new DOMMatrixReadOnly(getComputedStyle(drop).transform);if(isFinite(m.e))from=m.e}catch(e){}dropAnim.cancel();dropAnim=null}
+ var dist=Math.abs(x-from);dropX=x;
  var dir=x>from?1:-1,mid=from+(x-from)*0.45,over=x+dir*Math.min(7,dist*0.05);
  var dur=Math.min(1350,840+dist*2.1);
- var stretch=Math.min(2.0,1.35+dist/130);
+ var stretch=Math.min(1.5,1.18+dist/420);
  dropAnim=drop.animate([
   {transform:'translateX('+from+'px) scaleX(1) scaleY(1)',offset:0},
-  {transform:'translateX('+(from+(x-from)*0.28)+'px) scaleX('+stretch+') scaleY(.78)',offset:.34},
-  {transform:'translateX('+mid+'px) scaleX('+(stretch*0.82)+') scaleY(.86)',offset:.58},
-  {transform:'translateX('+over+'px) scaleX(.93) scaleY(1.06)',offset:.82},
+  {transform:'translateX('+(from+(x-from)*0.28)+'px) scaleX('+stretch+') scaleY(.88)',offset:.34},
+  {transform:'translateX('+mid+'px) scaleX('+(stretch*0.82)+') scaleY(.93)',offset:.58},
+  {transform:'translateX('+over+'px) scaleX(.96) scaleY(1.03)',offset:.82},
   {transform:'translateX('+x+'px) scaleX(1) scaleY(1)',offset:1}],
   {duration:dur,easing:'cubic-bezier(.25,.85,.22,1)',fill:'forwards'});
  drop.style.transform='translateX('+x+'px)';
@@ -647,13 +648,31 @@ function theme(dark){document.body.classList.toggle('dark',dark);
 $('sun').onclick=function(){theme(false)};$('moon').onclick=function(){theme(true)};
 try{if(localStorage.theme==='dark')theme(true)}catch(e){}
 $('date').textContent=new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
-$('logoBtn').onclick=function(){go(0)};
+function goHome(){cur=0;$('dock').classList.remove('hide');
+ document.querySelectorAll('.page').forEach(function(p,j){p.classList.toggle('on',j===0);p.classList.remove('sl','sr')});
+ dockin.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('on',j===0)});
+ moveDrop(0,true);window.scrollTo(0,0);lastY=0;closeNotif(true);
+ animateIn(document.querySelectorAll('.page')[0]);observeRv()}
+$('logoBtn').addEventListener('click',function(e){e.preventDefault();goHome()});
 $('profileBtn').onclick=function(){go(1)};
 var notifs=[['Breakfast','Oats + whey · 42 g protein · auto-logged'],['Lunch','Chicken 150 g · 50 g protein · auto-logged'],
 ['Protein shake','4:15 pm · 25 g protein'],['Water','2.4 L of 3.3 L done. Keep sipping.'],
 ['Gym — Legs','5:00 pm · squat day, champ'],['Dinner','8:30 pm · 48 g protein'],['Weigh-in','Every 4 days · next one coming up']];
 $('notiflist').innerHTML=notifs.map(function(n){return '<div class="hist"><span><b>'+n[0]+'</b><br><span class="sub">'+n[1]+'</span></span></div>'}).join('');
-$('bell').onclick=function(){$('notif').classList.toggle('on');$('badge').classList.add('gone')};
+var notifOpen=false,suppressPop=false;
+function openNotif(){if(notifOpen)return;notifOpen=true;$('notif').classList.add('on');$('badge').classList.add('gone');
+ try{history.pushState({chub:'notif'},'')}catch(e){}
+ $('notif').scrollIntoView({behavior:'smooth',block:'start'})}
+function closeNotif(fromBack){if(!notifOpen)return;notifOpen=false;$('notif').classList.remove('on');
+ if(!fromBack){try{if(history.state&&history.state.chub==='notif'){suppressPop=true;history.back()}}catch(e){}}}
+$('bell').onclick=function(){notifOpen?closeNotif(false):openNotif()};
+$('notifClose').onclick=function(){closeNotif(false)};
+window.addEventListener('popstate',function(){if(suppressPop){suppressPop=false;return}if(notifOpen){closeNotif(true);return}
+ if(cur!==0)goHome()});
+/* page changes create a back step to Overview (APK back press uses WebView history) */
+var _go=go;go=function(i){var was=cur;_go(i);
+ if(i!==was&&i!==0){try{history.pushState({chub:'page',p:i},'')}catch(e){}}};
+document.querySelectorAll('#dockin button').forEach(function(b,i){b.onclick=function(){go(i)}});
 $('refreshBtn').onclick=function(){var b=this;b.textContent='Syncing…';
  setTimeout(function(){b.textContent='Refresh';$('syncline').textContent='Last sync just now · Health Connect syncs in chunks';
  toast('Synced. Latest Fitbit data loaded.')},800)};
