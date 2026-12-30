@@ -1,7 +1,7 @@
 {
-  "uiVersion": 18,
+  "uiVersion": 19,
   "apkVersionCode": 17,
   "bundleUrl": "https://spandanankam.github.io/chubhub/index.html",
-  "bundleSha256": "a0572529f7b09af2dab969aaacebb482845343e693034e8d0776a0fc55547401",
+  "bundleSha256": "1e6070b2d4e97c737c68ca5ce34ab9f22a3790b6aac94e82d580d91152db8e71",
   "apkUrl": "https://github.com/spandanankam/chubhub/releases"
 }
