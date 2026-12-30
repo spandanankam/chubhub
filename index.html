@@ -204,7 +204,7 @@ body.dark .auto{background:#173a28;color:#86efac}
 @keyframes steam{0%,100%{transform:translateY(0);opacity:.35}50%{transform:translateY(-3px);opacity:.85}}
 .notif{display:none}
 .notif.on{display:block;animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
-.dock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(348px,calc(100vw - 28px));background:var(--card);border-radius:999px;box-shadow:0 10px 34px rgba(17,19,24,.14);padding:7px;z-index:40;transition:transform .5s cubic-bezier(.3,.9,.3,1),opacity .4s}
+.dock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(348px,calc(100vw - 28px));background:var(--card);border:1px solid var(--line);border-radius:999px;box-shadow:0 10px 34px rgba(17,19,24,.14);padding:7px;z-index:40;transition:transform .5s cubic-bezier(.3,.9,.3,1),opacity .4s}body.dark .dock{background:#2a303c;border:1px solid #454f61;box-shadow:0 14px 38px rgba(0,0,0,.65),0 0 0 1px rgba(244,246,249,.06)}body.dark .dock button{color:#b6c1d4}body.dark .dock button.on{color:#111318}
 .dock.hide{transform:translate(-50%,96px);opacity:0}
 .dockin{position:relative;display:grid;grid-template-columns:repeat(6,1fr)}
 .drop{position:absolute;top:2px;left:0;width:48px;height:48px;border-radius:50%;background:var(--char);will-change:transform;transform-origin:center}
