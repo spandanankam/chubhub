@@ -237,6 +237,37 @@ body.dark .toggle .knob{transform:translateX(36px);background:#f4f6f9}
 .pagehero .sub{font-size:13px;margin-top:6px;max-width:448px}
 .hero svg.av{height:224px}
 .weight{font-size:27px}
+
+/* ===== Today exact Space screenshot ui31 ===== */
+.todaysec{align-items:center}
+.todaysec h2{font-size:32px;font-weight:800;letter-spacing:-.03em;margin:16px 2px 14px}
+.todaysec .edit{padding:10px 22px;font-size:15px;font-weight:600;border-radius:999px}
+.todaygrid{gap:12px}
+.todaygrid .mcard{border-radius:30px;padding:16px;min-height:246px}
+.todaygrid .mcard .top{font-size:13.5px;font-weight:700;gap:8px;letter-spacing:-.01em;white-space:nowrap}
+.todaygrid .ic{width:40px;height:40px;color:#111318}
+body.dark .todaygrid .ic{color:#111318}
+.todaygrid .ic svg{width:24px;height:24px}
+.todaygrid .big{font-size:31px;font-weight:800;letter-spacing:-.03em;margin:18px 0 4px;line-height:1.08;white-space:nowrap}
+.todaygrid .goal{font-size:13.5px;color:var(--dim);line-height:1.35;min-height:37px}
+.todaygrid .bar{height:9px;margin:12px 0 10px;background:#e9edf3}
+body.dark .todaygrid .bar{background:var(--mist)}
+.todaygrid .rangebar{height:9px;margin:12px 0 10px;background:linear-gradient(90deg,#fecdd3,#fb7185 55%,#f43f5e);opacity:1}
+.todaygrid .rangebar i{width:18px;height:18px;border:4px solid #e11d48}
+.todaygrid .frac{font-size:11px;letter-spacing:-.01em;white-space:nowrap;color:var(--dim);line-height:1.4;margin-bottom:16px}
+.todaygrid .tag{padding:8px 16px;font-size:14px;font-weight:700;gap:8px}
+.todaygrid .tag:before{width:8px;height:8px}
+.nextmeal{border-radius:30px;padding:18px;margin-top:12px;display:flex;align-items:center;gap:12px}
+.nextmeal .ic{width:48px;height:48px;background:var(--mist);color:var(--ink);flex:none}
+.nextmeal .ic svg{width:28px;height:28px}
+.nextmeal .nm-main{flex:1;min-width:0}
+.nextmeal .eyebrow{font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--dim)}
+.nextmeal .nm-title{font-size:18px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:3px 0 2px}
+.nextmeal .nm-sub{font-size:14px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nextmeal .nm-right{text-align:right;flex:none}
+.nextmeal .nm-time{font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.05;white-space:nowrap}
+.nextmeal .nm-togo{font-size:14px;color:var(--dim);margin-top:4px}
+@media(max-width:380px){.todaygrid .big{font-size:27px}.todaygrid .mcard{padding:15px}.nextmeal .nm-time{font-size:27px}.nextmeal{padding:16px;gap:12px}}
 </style></head><body>
 <header class="hdr">
  <div class="hleft">
@@ -344,44 +375,46 @@ body.dark .toggle .knob{transform:translateX(36px);background:#f4f6f9}
  </div>
  <button class="motif stag" id="motif" style="animation-delay:.15s">Next stop 95 kg — just 5.8 kg to go!</button>
 
- <div class="sec stag" style="animation-delay:.2s"><h2>Today</h2><button class="edit" onclick="toast('Edit today: tap any card to adjust')">Edit</button></div>
- <div class="grid">
+ <div class="sec todaysec stag" style="animation-delay:.2s"><h2>Today</h2><button class="edit" onclick="toast('Edit today: tap any card to adjust')">Edit</button></div>
+ <div class="grid todaygrid">
   <div class="card mcard stag" style="animation-delay:.25s">
-   <div class="top"><span class="ic" style="background:#fdeadd;color:#ea580c"><svg viewBox="0 0 24 24" fill="currentColor"><path class="flame" d="M12 2c1 4-4 6-4 11a4.5 4.5 0 0 0 9 0c0-2-1-3.5-2-5-.3 1.2-1 2-2 2.5C13.5 7 13 4 12 2z"/></svg></span>Calories burned</div>
-   <div class="big"><span class="count" data-to="358">0</span> <small>kcal</small></div>
-   <div class="bar"><i data-w="18" style="background:#fb923c"></i></div>
-   <div class="frac">358 of 2,000 kcal goal</div>
-   <span class="tag" style="background:#fdeadd;color:#c2410c">Warming up</span>
+   <div class="top"><span class="ic" style="background:#fdeadd"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4-4 6-4 11a4.5 4.5 0 0 0 9 0c0-2-1-3.5-2-5-.3 1.2-1 2-2 2.5C13.5 7 13 4 12 2z"/></svg></span>Calories burned</div>
+   <div class="big">2,548 kcal</div>
+   <div class="goal">of 2,800 kcal goal &middot; 207 active</div>
+   <div class="bar"><i data-w="91" style="background:#f97316"></i></div>
+   <div class="frac">2,548 / 2,800 kcal &middot; 252 left</div>
+   <span class="tag" style="background:#fdeadd;color:#d97706">On track</span>
   </div>
   <div class="card mcard stag" style="animation-delay:.3s">
-   <div class="top"><span class="ic" style="background:#d9f2e4;color:#166534"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="8" cy="15" rx="3.4" ry="5" transform="rotate(-14 8 15)"/><circle cx="5.2" cy="7.6" r="1.5"/><circle cx="8.6" cy="6.4" r="1.6"/><circle cx="11.6" cy="7.4" r="1.4"/><ellipse cx="17" cy="16.5" rx="3" ry="4.4" transform="rotate(-14 17 16.5)"/><circle cx="14.6" cy="10" r="1.3"/><circle cx="17.6" cy="9" r="1.4"/><circle cx="20.2" cy="10" r="1.2"/></svg></span>Steps</div>
-   <div class="big"><span class="count" data-to="168">0</span></div>
-   <div class="bar"><i data-w="2" style="background:#22c55e"></i></div>
-   <div class="frac">168 of 8,000 steps</div>
-   <span class="tag" style="background:#d9f2e4;color:#166534">Just started</span>
+   <div class="top"><span class="ic" style="background:#d9f2e4"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="8" cy="15" rx="3.4" ry="5" transform="rotate(-14 8 15)"/><circle cx="5.2" cy="7.6" r="1.5"/><circle cx="8.6" cy="6.4" r="1.6"/><circle cx="11.6" cy="7.4" r="1.4"/><ellipse cx="17" cy="16.5" rx="3" ry="4.4" transform="rotate(-14 17 16.5)"/><circle cx="14.6" cy="10" r="1.3"/><circle cx="17.6" cy="9" r="1.4"/><circle cx="20.2" cy="10" r="1.2"/></svg></span>Steps</div>
+   <div class="big">4,490</div>
+   <div class="goal">of 8,000 goal &middot; 2.96 km</div>
+   <div class="bar"><i data-w="56" style="background:#14b8a6"></i></div>
+   <div class="frac">4,490 / 8,000 steps &middot; 3,510 left</div>
+   <span class="tag" style="background:#d9f2e4;color:#15803d">On track</span>
   </div>
   <div class="card mcard stag" style="animation-delay:.35s">
-   <div class="top"><span class="ic" style="background:#e6e2fb;color:#6d28d9"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.6 14.5A8.5 8.5 0 1 1 9.5 3.4a7 7 0 1 0 11.1 11.1z"/></svg></span>Sleep</div>
-   <div class="big"><span class="count" data-to="5.5" data-dec="1">0</span> <small>h</small></div>
+   <div class="top"><span class="ic" style="background:#e9e4fb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.6 14.5A8.5 8.5 0 1 1 9.5 3.4a7 7 0 1 0 11.1 11.1z"/><path d="M19 3l.6 1.7L21.3 5.3l-1.7.6L19 7.6l-.6-1.7-1.7-.6 1.7-.6z"/></svg></span>Sleep</div>
+   <div class="big">5.5 h</div>
+   <div class="goal">of 8h goal</div>
    <div class="bar"><i data-w="69" style="background:#8b5cf6"></i></div>
-   <div class="frac">5.5 of 8 h goal</div>
-   <span class="tag" style="background:#e6e2fb;color:#6d28d9">Low</span>
+   <div class="frac">5.5 / 8.0 h &middot; 2.5 h left</div>
+   <span class="tag" style="background:#e9e4fb;color:#7c3aed">Low</span>
   </div>
   <div class="card mcard stag" style="animation-delay:.4s">
-   <div class="top"><span class="ic" style="background:#fde3e8;color:#e11d48"><svg viewBox="0 0 24 24" fill="currentColor"><path class="beat" d="M12 21C7 16.5 3 13.2 3 9.3A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 3.3c0 3.9-4 7.2-9 11.7z"/></svg></span>Heart</div>
-   <div class="big"><span class="count" data-to="85">0</span> <small>BPM</small></div>
-   <div class="rangebar"><i style="left:41%"></i></div>
-   <div class="frac">Range 62–118 · resting 80</div>
-   <span class="tag" style="background:#fde3e8;color:#be123c">Steady</span>
+   <div class="top"><span class="ic" style="background:#fde3e8"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21C7 16.5 3 13.2 3 9.3A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 3.3c0 3.9-4 7.2-9 11.7z"/><path d="M4 12h4l1.5-3 2.5 5 1.5-2H20" fill="none" stroke="#fde3e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Heart rate</div>
+   <div class="big">80 BPM</div>
+   <div class="goal">resting &middot; max 152</div>
+   <div class="rangebar"><i style="left:40%"></i></div>
+   <div class="frac">80 BPM &middot; Normal range 152 BPM</div>
+   <span class="tag" style="background:#d9f2e4;color:#15803d">Normal</span>
   </div>
  </div>
 
- <div class="card rv" style="margin-top:12px">
-  <div class="row"><h3 style="margin:0">Meal timers</h3><span class="tag" style="margin:0;background:#d9f2e4;color:#166534">Auto-log on</span></div>
-  <div class="row" style="margin-top:12px"><div><div class="sub">Next · Dinner 8:30 pm</div><div class="timerbig" id="timer">--:--:--</div></div>
-  <button class="pillbtn dark" onclick="go(4)">Open meals</button></div>
-  <div class="hr"></div>
-  <div class="row sub"><span>Breakfast ✓ · Lunch ✓ · Shake ✓</span><span>Dinner in <b id="timer3" style="color:var(--ink)">--:--</b></span></div>
+ <div class="card rv nextmeal" onclick="go(4)">
+  <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 3.2c-.8 1 .8 1.6 0 2.6M12 3.2c-.8 1 .8 1.6 0 2.6M15.5 3.2c-.8 1 .8 1.6 0 2.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M4 17a8 8 0 0 1 16 0z"/><circle cx="12" cy="8.2" r="1.3"/><path d="M2.5 19.5h19a1 1 0 0 1 0 2h-19a1 1 0 0 1 0-2z"/></svg></span>
+  <div class="nm-main"><div class="eyebrow">NEXT MEAL</div><div class="nm-title">Breakfast &middot; 9:00 am</div><div class="nm-sub">42g protein &middot; 550 kcal</div></div>
+  <div class="nm-right"><div class="nm-time" id="timer">8h 17m</div><div class="nm-togo">to go</div></div>
  </div>
 
  <div class="card rv">
@@ -766,12 +799,12 @@ function saveMeasure(){var w=$('inWeight').value||'100.8';
 $('weekchips').innerHTML=['Mon ✓','Tue ✓','Wed · Legs','Thu','Fri','Sat','Sun ☾'].map(function(s,i){
  return '<span class="chip '+(i<2?'mint':i===2?'on':'')+'">'+s+'</span>'}).join('');
 /* ---------- timers / native bridge ---------- */
-function tick(){var now=new Date(),target=new Date(now);target.setHours(20,30,0,0);
+function tick(){var now=new Date(),target=new Date(now);target.setHours(9,0,0,0);
  if(target<now)target.setDate(target.getDate()+1);
  var s=Math.floor((target-now)/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=s%60;
- var txt=h+':'+String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0');
+ var txt=h+'h '+String(m).padStart(2,'0')+'m';
  $('timer').textContent=txt;$('timer2').textContent=txt;
- $('timer3').textContent=h+':'+String(m).padStart(2,'0')}
+ var t3=$('timer3');if(t3)t3.textContent=h+':'+String(m).padStart(2,'0')}
 tick();setInterval(tick,1000);
 function testNotif(){if(window.ChubNative&&ChubNative.testNotification)ChubNative.testNotification('protein');
  else toast('Notifications work in the Android app')}
